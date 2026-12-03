@@ -50,33 +50,36 @@ export function CourseCover({ course, large = false }: { course: AcademyCourse; 
 
 export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
   return (
-    <Link href={`/academy/courses/${course.id}`} className="card card-hover group flex h-full flex-col overflow-hidden">
-      <div className="relative">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-raised">
+      <Link href={`/academy/courses/${course.id}`} className="block" tabIndex={-1} aria-hidden="true">
         <CourseCover course={course} />
-        <FavoriteButton courseId={course.id} className="absolute right-3 top-3" />
-      </div>
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center gap-2 text-xs">
-          <span className="font-medium text-slate-500">{course.isFocused ? 'คอร์สเจาะหัวข้อ' : 'คอร์ส'}</span>
-          {course.price === 0 && <span className="rounded bg-emerald-500 px-1.5 py-0.5 font-bold text-white">ฟรี</span>}
+      </Link>
+      <div className="flex items-center justify-between gap-2 px-4 pt-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-md bg-band px-2 py-1 text-[11px] font-semibold text-slate-700">{course.isFocused ? 'คอร์สสั้น' : 'คอร์ส'}</span>
+          {course.price === 0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-xs font-semibold text-white">ฟรี</span>}
         </div>
-        <h3 className="mt-1 line-clamp-2 font-semibold leading-snug text-slate-900 group-hover:text-brand-700">{course.title}</h3>
-        <p className="mt-1 line-clamp-2 text-sm text-slate-500">{course.description}</p>
+        <FavoriteButton courseId={course.id} />
+      </div>
+      <Link href={`/academy/courses/${course.id}`} className="flex flex-1 flex-col px-4 pb-4 pt-2">
+        <h3 className="line-clamp-2 font-semibold leading-snug text-slate-900 group-hover:text-brand-700">{course.title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-slate-500">
+          {course.lessons ? `🎬 มีวิดีโอบทเรียน ${course.lessons} บท · ` : ''}{course.description}
+        </p>
         <p className="mt-3 text-xs text-slate-500">
-          เรียนออนไลน์ · {subjectName(course.subject)}
-          {course.lessons ? ` · ${course.lessons} บทเรียน` : course.duration > 0 ? ` · ${course.duration} ชม.` : ''}
+          เรียนออนไลน์ · {subjectName(course.subject)} · ระดับ {course.minCefrLevel}
         </p>
         <div className="mt-auto flex items-center justify-between pt-4">
           <span className="inline-flex items-center gap-1 text-xs text-slate-500" title="ผู้ลงทะเบียน">
             <TopicIcon name="people" className="h-3.5 w-3.5" />
             {course.learners.toLocaleString('th-TH')}
           </span>
-          <span className="font-bold text-brand-700">
-            {course.price > 0 ? <><span className="mr-1 text-xs font-medium text-slate-500">เริ่ม</span>{formatTHB(course.price)}</> : 'ฟรี'}
+          <span className="text-lg font-bold text-brand-700">
+            {course.price > 0 ? formatTHB(course.price) : 'ฟรี'}
           </span>
         </div>
         <span className="btn btn-secondary btn-sm mt-3 w-full">ดูรายละเอียด</span>
-      </div>
-    </Link>
+      </Link>
+    </div>
   )
 }

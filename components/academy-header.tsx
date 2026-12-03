@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { BrandMark } from './brand-mark'
-import { ThemeToggle } from './theme-toggle'
+import { AcademyThemeToggle, NotificationBell } from './academy-chrome'
 import { CartIcon } from './academy-buttons'
 import { useLocalList } from '@/lib/academy-local'
 
@@ -84,8 +84,8 @@ export function AcademyHeader() {
   const isActive = (href: string) => (href === '/' ? false : pathname.startsWith(href))
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/85 backdrop-blur-md">
-      <div className="container-page flex h-[4.25rem] items-center gap-4">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Link href="/academy" className="flex shrink-0 items-center gap-2.5">
           <BrandMark className="h-10 w-10 rounded-xl !bg-brand-600 !text-brand-950" />
           <span className="whitespace-nowrap text-lg font-bold tracking-tight text-slate-900">
@@ -138,7 +138,8 @@ export function AcademyHeader() {
               </span>
             )}
           </Link>
-          <ThemeToggle className="hidden sm:inline-flex" />
+          <div className="hidden sm:block"><NotificationBell /></div>
+          <AcademyThemeToggle className="hidden sm:inline-flex" />
 
           {checked &&
             (user ? (
@@ -192,7 +193,7 @@ export function AcademyHeader() {
 
       {mobile && (
         <div className="border-t border-slate-200 bg-white lg:hidden">
-          <div className="container-page space-y-1 py-3">
+          <div className="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
             <form onSubmit={search} className="pb-2">
               <input
                 value={q}
@@ -212,7 +213,7 @@ export function AcademyHeader() {
               ) : (
                 <span />
               )}
-              <ThemeToggle />
+              <AcademyThemeToggle />
             </div>
           </div>
         </div>

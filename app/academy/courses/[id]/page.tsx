@@ -5,7 +5,9 @@ import { cookies } from 'next/headers'
 import { prisma } from '@/lib/db'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { CourseCover, subjectName } from '@/components/academy-course-card'
-import { AddToCartButton, FavoriteToggleWide } from '@/components/academy-buttons'
+import { AddToCartButton, Collapsible, FavoriteToggleWide, ShareButton } from '@/components/academy-buttons'
+import { AcademyCourseCard } from '@/components/academy-course-card'
+import { loadAcademyCourses } from '@/lib/academy-courses'
 import { TopicIcon } from '@/components/icons'
 import { formatTHB, statusLabel, statusStyle } from '@/lib/enrollment-status'
 import { topicLabel } from '@/lib/topics'
@@ -52,10 +54,14 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
     minCefrLevel: course.minCefrLevel, price: course.price, duration: course.duration,
     isFocused: course.isFocused, learners: course._count.enrollments,
   }
+  const related = (await loadAcademyCourses())
+    .filter((c) => c.id !== course.id && c.subject === course.subject)
+    .sort((a, b) => Number(a.isFocused) - Number(b.isFocused) || b.learners - a.learners)
+    .slice(0, 4)
   const totalMin = Math.round(course.videos.reduce((s, v) => s + v.duration, 0) / 60)
 
   return (
-    <main className="container-page py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Academy', href: '/academy' },
@@ -78,13 +84,17 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
           <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{course.title}</h1>
           <p className="mt-3 text-lg text-slate-600">{course.description}</p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
-            {course.instructorName && (
-              <span>โดย <span className="font-semibold text-slate-900">{course.instructorName}</span></span>
-            )}
+          {course.instructorName && (
+            <p className="mt-4 text-sm text-slate-600">โดย <span className="font-semibold text-slate-900">{course.instructorName}</span></p>
+          )}
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+            <span className="rounded-full bg-band px-2.5 py-0.5 text-xs font-medium text-slate-700">{course.minCefrLevel}</span>
             <span className="inline-flex items-center gap-1.5"><TopicIcon name="media" className="h-4 w-4" />{course.videos.length} บทเรียน</span>
-            {course.duration > 0 && <span>{course.duration} ชั่วโมง</span>}
             <span className="inline-flex items-center gap-1.5"><TopicIcon name="people" className="h-4 w-4" />{card.learners.toLocaleString('th-TH')} ผู้ลงทะเบียน</span>
+            <span>ยังไม่มีรีวิว</span>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <ShareButton title={course.title} />
             <FavoriteToggleWide courseId={course.id} />
           </div>
 
@@ -97,8 +107,10 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
               counts={{ content: course.videos.length, review: 0 }}
               detail={
                 <div className="space-y-8">
+                  <Collapsible>
+                  <div className="space-y-8">
                   <section>
-                    <h2 className="text-lg font-bold text-slate-900">เกี่ยวกับคอร์สนี้</h2>
+                    <h2 className="text-lg font-bold text-slate-900">รายละเอียดคอร์ส</h2>
                     <p className="mt-2 leading-relaxed text-slate-600">{course.description}</p>
                   </section>
                   {outcomes.length > 0 && (
@@ -139,6 +151,8 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
                       </p>
                     )}
                   </section>
+                  </div>
+                  </Collapsible>
                 </div>
               }
               content={
@@ -163,7 +177,7 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
               review={
                 <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center">
                   <p className="font-semibold text-slate-900">ยังไม่มีรีวิว</p>
-                  <p className="mt-1 text-sm text-slate-500">ผู้เรียนที่เรียนจบคอร์สจะรีวิวได้ในส่วนนี้</p>
+                  <p className="mt-1 text-sm text-slate-500">ซื้อคอร์สนี้แล้วจึงจะเขียนรีวิวได้</p>
                 </div>
               }
             />
@@ -175,7 +189,18 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
           <div className="card overflow-hidden">
             <div className="hidden lg:block"><CourseCover course={card} /></div>
             <div className="space-y-3 p-5">
-              <p className="text-3xl font-bold text-brand-700">{free ? 'ฟรี' : formatTHB(course.price)}</p>
+              <h2 className="font-bold text-slate-900">เลือกแพ็กเกจ</h2>
+              <div className="rounded-xl border-2 border-brand-600 bg-brand-50/40 p-4" aria-checked="true" role="radio">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-slate-900">คอร์สออนไลน์</p>
+                    <p className="text-xs text-slate-500">เรียนผ่านวิดีโอ · เริ่มได้ทันที</p>
+                  </div>
+                  <p className="text-xl font-bold text-brand-700">{free ? 'ฟรี' : formatTHB(course.price)}</p>
+                </div>
+                <p className="mt-3 text-xs text-slate-600">{course.videos.length} บทเรียน · ดูซ้ำได้ไม่จำกัด</p>
+                <span className="mt-2 inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">เปิดรับสมัคร</span>
+              </div>
               {enrollment ? (
                 <>
                   <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${statusStyle(enrollment.status)}`}>
@@ -189,8 +214,11 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
                 </>
               ) : (
                 <>
-                  <Link href={`/enroll/${course.id}`} className="btn btn-primary w-full">{free ? 'เริ่มเรียนฟรี' : 'สมัครเรียน'}</Link>
-                  <AddToCartButton courseId={course.id} free={free} />
+                  {free ? (
+                    <Link href={`/enroll/${course.id}`} className="btn btn-primary w-full">ลงทะเบียนเรียนฟรี</Link>
+                  ) : (
+                    <AddToCartButton courseId={course.id} free={free} />
+                  )}
                 </>
               )}
               <ul className="space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-600">
@@ -203,6 +231,15 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
           </div>
         </aside>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-14 border-t border-slate-200 pt-10">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">คอร์สอื่นที่น่าสนใจ</h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((c) => <AcademyCourseCard key={c.id} course={c} />)}
+          </div>
+        </section>
+      )}
     </main>
   )
 }

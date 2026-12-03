@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SchedulePage() {
   return (
-    <main className="container-page py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'ตารางเรียนสด' }]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">ตารางเรียนสด</h1>
       <p className="mt-1 text-slate-500">ปฏิทินรอบอบรมสด ทั้งออนไลน์และในสถานที่ — คลิกวันที่มีรอบเพื่อดูรายละเอียด</p>

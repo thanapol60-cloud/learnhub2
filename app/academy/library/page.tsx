@@ -37,7 +37,7 @@ export default function LibraryPage() {
   const counts: Record<Tab, number> = { courses: mine.items.length, digital: 0, certs: certs.length, favs: favs.ids.length }
 
   return (
-    <main className="container-page py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'คลังของฉัน' }]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">คลังของฉัน</h1>
 
@@ -117,7 +117,7 @@ export default function LibraryPage() {
           ) : courses === null ? (
             <p className="text-slate-500">กำลังโหลด...</p>
           ) : (
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {favCourses.map((c) => (
                 <li key={c.id}><AcademyCourseCard course={c} /></li>
               ))}

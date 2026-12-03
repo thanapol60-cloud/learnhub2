@@ -50,6 +50,16 @@ const light = {
   shadowRaised: '0 2px 4px rgba(28,24,21,0.05), 0 8px 24px rgba(28,24,21,0.1)',
 }
 
+// สีของ Academy โหมดสว่าง: ขาว-ครีม-ส้มตามต้นแบบ (พื้นขาว เส้นขอบครีม ตัวอักษรน้ำตาลเข้ม ปุ่มส้มตัวอักษรขาว)
+const academyLight = {
+  ...light,
+  alt: '#fdf6f0',
+  band: '#fbe9db',
+  brand: ['#fff7ed', '#fdeee2', '#fbe9db', '#f9c9a3', '#f9a86b', '#f7964f', '#f5843a', '#e0762f', '#c2540f', '#a4460b', '#ffffff'],
+  brandText: { 600: '#e0762f', 700: '#c2540f', 800: '#a4460b', 900: '#8f3c0a' },
+  slate: ['#ffffff', '#fbf4ee', '#efe3d7', '#e2d3c4', '#b3a89d', '#8a8077', '#6b625a', '#4a443d', '#3a342f', '#2b2723', '#16130f'],
+}
+
 const rgb = (hex: string) => {
   const n = parseInt(hex.slice(1), 16)
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`
@@ -128,6 +138,9 @@ const config: Config = {
       addBase({
         ':root': { ...vars(dark), colorScheme: 'dark' },
         'html.light': { ...vars(light), colorScheme: 'light' },
+        // Academy มีธีมของตัวเอง ครอบไว้ที่ตัวห่อหน้า /academy
+        '.academy-light': { ...vars(academyLight), colorScheme: 'light' },
+        '.academy-dark': { ...vars(dark), colorScheme: 'dark' },
       })
     }),
   ],

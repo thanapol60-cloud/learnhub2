@@ -30,6 +30,8 @@ const SUGGESTIONS = [
 
 export function ChatWidget() {
   const pathname = usePathname()
+  // หน้า Academy มีแถบเมนูล่างบนมือถือ จึงยกปุ่มขึ้นไม่ให้ทับ
+  const lift = pathname?.startsWith('/academy') ? 'bottom-20 md:bottom-5' : 'bottom-5'
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -88,7 +90,7 @@ export function ChatWidget() {
         <button
           onClick={() => setOpen(true)}
           aria-label="เปิดผู้ช่วยตอบคำถาม"
-          className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-800 text-white shadow-lg transition-transform hover:scale-105 hover:bg-brand-900"
+          className={`fixed ${lift} right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-800 text-white shadow-lg transition-transform hover:scale-105 hover:bg-brand-900`}
         >
           <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
             <path
@@ -104,7 +106,7 @@ export function ChatWidget() {
 
       {/* หน้าต่างสนทนา */}
       {open && (
-        <div className="fixed bottom-5 right-5 z-50 flex h-[32rem] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
+        <div className={`fixed ${lift} right-5 z-50 flex h-[32rem] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl`}>
           <div className="flex items-center justify-between border-b border-slate-200 bg-brand-950 px-4 py-3 text-white">
             <div>
               <p className="text-sm font-semibold">ผู้ช่วยตอบคำถาม</p>

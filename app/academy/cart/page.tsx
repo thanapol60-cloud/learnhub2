@@ -18,7 +18,7 @@ export default function CartPage() {
   const total = payable.reduce((s, c) => s + c.price, 0)
 
   return (
-    <main className="container-page py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'ตะกร้าสินค้า' }]} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">ตะกร้าสินค้า</h1>
 
@@ -43,10 +43,8 @@ export default function CartPage() {
                     <span className="text-lg font-bold text-brand-700">{formatTHB(c.price)}</span>
                     <div className="flex items-center gap-2">
                       <button onClick={() => cart.remove(c.id)} className="btn btn-ghost btn-sm">ลบ</button>
-                      {enrolled.has(c.id) ? (
-                        <Link href={`/enroll/${c.id}`} className="btn btn-secondary btn-sm">ลงทะเบียนแล้ว · ดูสถานะ</Link>
-                      ) : (
-                        <Link href={`/enroll/${c.id}`} className="btn btn-primary btn-sm">ชำระเงินคอร์สนี้</Link>
+                      {enrolled.has(c.id) && (
+                        <Link href="/academy/orders" className="btn btn-secondary btn-sm">สั่งซื้อแล้ว · ดูคำสั่งซื้อ</Link>
                       )}
                     </div>
                   </div>
@@ -61,11 +59,8 @@ export default function CartPage() {
               <div className="flex justify-between"><dt className="text-slate-500">คอร์สที่รอชำระ</dt><dd className="text-slate-900">{payable.length} คอร์ส</dd></div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base"><dt className="font-semibold text-slate-900">ยอดรวม</dt><dd className="font-bold text-brand-700">{formatTHB(total)}</dd></div>
             </dl>
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              แต่ละคอร์สชำระแยกผ่าน PromptPay QR พร้อมเลขอ้างอิงของตัวเอง เพื่อให้ผู้ดูแลตรวจยอดและเปิดสิทธิ์ได้ทีละคอร์ส
-            </p>
-            {payable[0] && (
-              <Link href={`/enroll/${payable[0].id}`} className="btn btn-primary mt-4 w-full">เริ่มชำระคอร์สแรก</Link>
+            {payable.length > 0 && (
+              <Link href="/academy/checkout" className="btn btn-primary mt-5 w-full">ชำระเงิน →</Link>
             )}
             {!mine.loading && !mine.signedIn && (
               <p className="mt-3 text-center text-xs text-slate-500">ต้อง<Link href="/login" className="text-brand-700 hover:underline">เข้าสู่ระบบ</Link>ก่อนชำระเงิน</p>

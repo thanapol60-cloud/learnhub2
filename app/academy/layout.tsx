@@ -1,13 +1,16 @@
 import { AcademyHeader } from '@/components/academy-header'
-import { SiteFooter } from '@/components/site-footer'
+import { AcademyFooter } from '@/components/academy-footer'
+import { ACADEMY_SCOPE_ID, ACADEMY_THEME_SCRIPT, AcademyBottomNav } from '@/components/academy-chrome'
 
-// ทุกหน้าใต้ /academy ใช้ส่วนหัวของแพลตฟอร์มเรียน (ค้นหา ตะกร้า เมนูบัญชี)
+// ทุกหน้าใต้ /academy มีธีม ส่วนหัว ส่วนท้าย และเมนูล่างของตัวเอง (สว่างเป็นค่าเริ่มต้นเหมือนต้นแบบ)
 export default function AcademyLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div id={ACADEMY_SCOPE_ID} className="academy-light min-h-screen bg-slate-50 text-slate-900" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: ACADEMY_THEME_SCRIPT }} />
       <AcademyHeader />
       {children}
-      <SiteFooter />
+      <AcademyFooter />
+      <AcademyBottomNav />
     </div>
   )
 }

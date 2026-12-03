@@ -59,7 +59,7 @@ export default async function AcademyCoursesPage({ searchParams }: { searchParam
   if (sort === 'price') courses = [...courses].sort((a, b) => a.price - b.price)
 
   return (
-    <main className="container-page py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'คอร์สทั้งหมด' }]} />
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -110,7 +110,7 @@ export default async function AcademyCoursesPage({ searchParams }: { searchParam
           <Link href="/academy/courses" className="btn btn-primary mt-5">ดูคอร์สทั้งหมด</Link>
         </div>
       ) : (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((c) => (
             <li key={c.id}>
               <AcademyCourseCard course={c} />
