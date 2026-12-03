@@ -130,7 +130,7 @@ export default function DashboardPage() {
                         <li key={level} className="flex flex-1 flex-col gap-2">
                           <span
                             className={`h-1.5 rounded-full ${
-                              index <= levelIndex ? 'bg-white' : 'bg-white/15'
+                              index <= levelIndex ? 'bg-brand-600' : 'bg-[#ffffff]/15'
                             }`}
                           />
                           <span

@@ -225,7 +225,7 @@ export default function EnrollPage() {
                 สแกนเพื่อชำระเงิน
               </p>
               <div className="p-5">
-                <div className="overflow-hidden rounded-lg border border-slate-200 bg-white p-3">
+                <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#ffffff] p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/api/payment/qr?enrollmentId=${enrollment.id}`}

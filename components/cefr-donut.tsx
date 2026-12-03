@@ -10,7 +10,7 @@ import { CEFR_LEVELS } from '@/lib/cefr'
  *
  * ทุกวิชามีหกระดับเท่ากัน จึงใช้ไล่เฉดชุดเดียวกันโดยอ้างอิงตำแหน่งของระดับ ไม่ใช่ชื่อระดับ
  */
-const RAMP = ['#9dbadd', '#6c95c9', '#4975b1', '#375c95', '#2d4a79', '#1e3252']
+const RAMP = ['#fde0c8', '#fbbd8c', '#f7a05c', '#e87f35', '#c2621f', '#8f4314']
 
 const SIZE = 260
 const RADIUS = 108
@@ -114,7 +114,7 @@ export function CefrDonut({
               cy={SIZE / 2}
               r={(RADIUS + inner) / 2}
               fill="none"
-              stroke="#e2e8f0"
+              stroke="#3a322b"
               strokeWidth={THICKNESS}
             />
           )}

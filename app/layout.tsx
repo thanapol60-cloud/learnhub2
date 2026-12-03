@@ -1,24 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Sans_Thai, Inter } from 'next/font/google'
+import { Prompt } from 'next/font/google'
 import './globals.css'
 import { ChatWidget } from '@/components/chat-widget'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-})
-
-const plexThai = IBM_Plex_Sans_Thai({
+const prompt = Prompt({
   subsets: ['thai', 'latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-plex-thai',
+  variable: '--font-prompt',
 })
 
 export const metadata: Metadata = {
   title: {
-    default: 'LearnHub — วัดระดับภาษาอังกฤษ คณิตศาสตร์ และวิทยาศาสตร์',
+    default: 'LearnHub — วิทยากรและหลักสูตรอบรม พร้อมระบบวัดระดับ',
     template: '%s · LearnHub',
   },
   description:
@@ -28,7 +22,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#101d33',
+  themeColor: '#15110e',
 }
 
 export default function RootLayout({
@@ -39,11 +33,8 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${inter.variable} ${plexThai.variable}`}
-      style={{
-        // Latin ตัวเลข/ศัพท์เทคนิคใช้ Inter, ภาษาไทยใช้ IBM Plex Sans Thai
-        ['--font-sans' as string]: `var(--font-inter), var(--font-plex-thai)`,
-      }}
+      className={prompt.variable}
+      style={{ ['--font-sans' as string]: 'var(--font-prompt)' }}
     >
       <body>
         {children}

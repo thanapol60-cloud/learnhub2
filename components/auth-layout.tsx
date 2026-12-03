@@ -36,8 +36,8 @@ export function AuthLayout({
             <span className="block text-[15px] font-semibold tracking-tight">
               LearnHub
             </span>
-            <span className="block text-[11px] uppercase tracking-[0.14em] text-white/60">
-              Adaptive Proficiency Assessment
+            <span className="block text-[11px] text-white/60">
+              วิทยากรและหลักสูตรอบรม
             </span>
           </span>
         </Link>

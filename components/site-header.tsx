@@ -14,10 +14,12 @@ interface SessionUser {
 
 const NAV = [
   { href: '/', label: 'หน้าแรก' },
+  { href: '/#services', label: 'บริการ' },
+  { href: '/courses', label: 'หลักสูตร' },
   { href: '/assessment', label: 'แบบประเมิน' },
-  { href: '/courses', label: 'คอร์สเรียน' },
   { href: '/writing', label: 'ฝึกเขียน' },
   { href: '/dashboard', label: 'ความก้าวหน้า' },
+  { href: '/#contact', label: 'ติดต่อ' },
 ]
 
 export function SiteHeader() {
@@ -64,13 +66,13 @@ export function SiteHeader() {
             <span className="block text-[15px] font-semibold tracking-tight text-slate-900">
               LearnHub
             </span>
-            <span className="hidden text-[11px] uppercase tracking-[0.14em] text-slate-500 sm:block">
-              Adaptive Proficiency Assessment
+            <span className="hidden text-[11px] text-slate-500 sm:block">
+              วิทยากรและหลักสูตรอบรม
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => {
             const active =
               item.href === '/'
@@ -92,7 +94,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {!checked ? (
             <span className="h-9 w-24 animate-pulse rounded-md bg-slate-100" />
           ) : user ? (
@@ -123,7 +125,7 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
           aria-label="เปิดเมนู"
           aria-expanded={open}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 lg:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -132,7 +134,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white md:hidden">
+        <div className="border-t border-slate-200 bg-white lg:hidden">
           <nav className="container-page flex flex-col py-3">
             {NAV.map((item) => (
               <Link

@@ -13,9 +13,9 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
-            แพลตฟอร์มประเมินระดับภาษาอังกฤษแบบปรับระดับอัตโนมัติ
-            อ้างอิงกรอบมาตรฐาน CEFR ของสภายุโรป
-            พร้อมคำแนะนำคอร์สเรียนที่ตรงกับผลประเมิน
+            หลักสูตรอบรมภาษาอังกฤษ คณิตศาสตร์ และวิทยาศาสตร์
+            พร้อมระบบวัดระดับแบบปรับความยากอัตโนมัติ
+            และคำแนะนำคอร์สที่ตรงกับผลประเมิน
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/courses" className="hover:text-brand-800">
-                คอร์สเรียนทั้งหมด
+                หลักสูตรทั้งหมด
               </Link>
             </li>
             <li>
