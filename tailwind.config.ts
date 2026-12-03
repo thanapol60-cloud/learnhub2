@@ -13,10 +13,12 @@ const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '9
 const TONES = ['red', 'rose', 'amber', 'emerald', 'teal', 'sky'] as const
 
 const dark = {
-  surface: '#241e19',
-  brand: ['#2e2118', '#3d2a1c', '#5a3a22', '#8a5530', '#d97a3a', '#f5924e', '#f5924e', '#e0762f', '#c2540f', '#a4460b', '#15110e'],
-  brandText: { 600: '#f5924e', 700: '#f7a266', 800: '#f9b27f', 900: '#fbc29a' },
-  slate: ['#1a1511', '#2e2721', '#3a322b', '#4f453c', '#8c7f72', '#a99c8f', '#c7bbae', '#dbd1c6', '#ebe3da', '#f7f1ea', '#0f0c0a'],
+  surface: '#241d16',
+  alt: '#1f1914',
+  band: '#2b2723',
+  brand: ['#2b211a', '#3d2a1c', '#5a3a22', '#8a5530', '#d97a3a', '#f5924e', '#f5924e', '#e0762f', '#c2540f', '#a4460b', '#15110e'],
+  brandText: { 600: '#f5843a', 700: '#f7a877', 800: '#f9b88d', 900: '#fbc8a4' },
+  slate: ['#1a1613', '#2b211a', '#372a1e', '#4f3f31', '#8c7f72', '#a99c8f', '#c7bbae', '#d9cec2', '#ebe3da', '#f4ede4', '#0f0c0a'],
   tones: {
     red: ['#3a1d1b', '#6b322d', '#fca5a5'],
     rose: ['#3a1c24', '#6b2f3f', '#fda4af'],
@@ -26,11 +28,13 @@ const dark = {
     sky: ['#122c3d', '#1f4d6b', '#7dd3fc'],
   },
   shadowCard: '0 1px 2px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.3)',
-  shadowRaised: '0 2px 4px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4)',
+  shadowRaised: '0 10px 30px rgba(0,0,0,0.3)',
 }
 
 const light = {
   surface: '#ffffff',
+  alt: '#f6f1ea',
+  band: '#efe8df',
   brand: ['#fff7ed', '#ffedd5', '#fed7aa', '#fdba74', '#fb923c', '#f97316', '#f08a43', '#e0762f', '#c2540f', '#a4460b', '#15110e'],
   brandText: { 600: '#c2540f', 700: '#b14a0b', 800: '#9a3f0b', 900: '#7c330a' },
   slate: ['#faf8f5', '#f3efea', '#e6e0d8', '#d3cbc1', '#a39a8f', '#7a7066', '#5c534a', '#443d36', '#2e2925', '#1c1815', '#0c0a09'],
@@ -54,6 +58,8 @@ const rgb = (hex: string) => {
 function vars(theme: typeof dark) {
   const out: Record<string, string> = {
     '--surface': rgb(theme.surface),
+    '--alt': rgb(theme.alt),
+    '--band': rgb(theme.band),
     '--shadow-card': theme.shadowCard,
     '--shadow-raised': theme.shadowRaised,
   }
@@ -99,7 +105,7 @@ const config: Config = {
         warning: '#f59e0b',
         danger: '#ef4444',
       },
-      backgroundColor: { white: v('surface'), ...tone('bg', ['50']) },
+      backgroundColor: { white: v('surface'), alt: v('alt'), band: v('band'), ...tone('bg', ['50']) },
       borderColor: tone('line', ['200', '300']),
       ringColor: tone('line', ['200', '300']),
       textColor: {
@@ -111,8 +117,9 @@ const config: Config = {
         raised: 'var(--shadow-raised)',
       },
       borderRadius: {
-        lg: '0.625rem',
+        lg: '0.68rem',
         xl: '1rem',
+        '2xl': '1.6rem',
       },
     },
   },
