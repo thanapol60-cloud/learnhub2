@@ -10,6 +10,7 @@
  * ต่างจาก "ไม่ทราบ" ที่ผู้ถามไม่รู้ว่าควรทำอะไรต่อ
  */
 
+import { courseSubjectName } from './course-subjects'
 import { SUBJECTS, SubjectKey } from './subjects'
 import { statusLabel } from './enrollment-status'
 
@@ -132,7 +133,7 @@ export function matchCourse(question: string, courses: CourseInfo[]): CourseMatc
 }
 
 function subjectName(subject: string): string {
-  return SUBJECTS[subject as SubjectKey]?.name ?? subject
+  return courseSubjectName(subject)
 }
 
 function levelRange(course: CourseInfo): string {

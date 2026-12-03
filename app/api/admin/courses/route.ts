@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { getUser, requireAdmin } from '@/lib/auth-middleware'
-import { isSubjectKey, levelsOf } from '@/lib/subjects'
+import { courseLevelsOf, isCourseSubject } from '@/lib/course-subjects'
 
 export async function POST(request: NextRequest) {
   const authError = await requireAdmin(request)
@@ -34,8 +34,8 @@ export async function POST(request: NextRequest) {
     }
 
     // ไม่ระบุวิชาถือว่าเป็นภาษาอังกฤษ เพื่อให้ฟอร์มเดิมยังใช้ได้
-    const courseSubject = isSubjectKey(subject) ? subject : 'english'
-    if (!levelsOf(courseSubject).includes(minCefrLevel)) {
+    const courseSubject = isCourseSubject(subject) ? subject : 'english'
+    if (!courseLevelsOf(courseSubject).includes(minCefrLevel)) {
       return NextResponse.json(
         { error: `ระดับ ${minCefrLevel} ไม่ใช่ระดับของวิชานี้` },
         { status: 400 }

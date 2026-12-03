@@ -16,7 +16,9 @@ const ABOUT_LINKS = [
 const PLATFORM_LINKS = [
   { href: '/academy', label: 'หน้าแรก Academy' },
   { href: '/assessment', label: 'แบบประเมินระดับ' },
-  { href: '/courses', label: 'คอร์สออนไลน์' },
+  { href: '/academy/courses', label: 'คอร์สออนไลน์' },
+  { href: '/academy/schedule', label: 'ตารางเรียนสด' },
+  { href: '/academy/library', label: 'คลังของฉัน' },
   { href: '/writing', label: 'ฝึกเขียนกับ AI' },
   { href: '/dashboard', label: 'ความก้าวหน้าของฉัน' },
 ]

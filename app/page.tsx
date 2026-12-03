@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { courseSubjectName } from '@/lib/course-subjects'
 import { prisma } from '@/lib/db'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
@@ -328,11 +329,11 @@ export default async function Home() {
             <ul className="mt-4 space-y-4">
               {courses.map((c) => (
                 <li key={c.id}>
-                  <Link href="/courses" className="card card-hover flex items-center justify-between gap-4 p-5">
+                  <Link href={`/academy/courses/${c.id}`} className="card card-hover flex items-center justify-between gap-4 p-5">
                     <div className="min-w-0">
                       <p className="line-clamp-2 font-semibold text-slate-900">{c.title}</p>
                       <p className="mt-1 text-sm text-slate-500">
-                        {isSubjectKey(c.subject) ? SUBJECTS[c.subject].name : c.subject} · ระดับ {c.minCefrLevel}
+                        {courseSubjectName(c.subject)} · ระดับ {c.minCefrLevel}
                         {c.duration > 0 && ` · ${c.duration} ชม.`}
                       </p>
                     </div>

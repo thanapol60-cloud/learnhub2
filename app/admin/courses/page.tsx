@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AdminShell } from '@/components/admin-shell'
 import { CefrBadge, EmptyState, Spinner } from '@/components/ui'
 import { IconClock, IconPlus, IconVideo } from '@/components/icons'
-import { isSubjectKey, SUBJECTS, SUBJECT_KEYS, SubjectKey } from '@/lib/subjects'
+import { COURSE_SUBJECT_KEYS, courseLevelsOf, courseSubjectName, isCourseSubject } from '@/lib/course-subjects'
 import { formatTHB } from '@/lib/enrollment-status'
 
 interface CourseVideo {
@@ -42,7 +42,7 @@ export default function AdminCoursesPage() {
   const [loading, setLoading] = useState(true)
   const [showCreateForm, setShowCreateForm] = useState(false)
   const [formData, setFormData] = useState({
-    subject: 'english' as SubjectKey,
+    subject: 'ai' as string,
     title: '',
     description: '',
     minCefrLevel: 'B1',
@@ -127,7 +127,7 @@ export default function AdminCoursesPage() {
         setFormData({
           title: '',
           description: '',
-          subject: 'english' as SubjectKey,
+          subject: 'ai' as string,
           minCefrLevel: 'B1',
           maxCefrLevel: '',
           instructorName: '',
@@ -257,20 +257,20 @@ export default function AdminCoursesPage() {
                   value={formData.subject}
                   onChange={(event) => {
                     const next = event.target.value
-                    if (!isSubjectKey(next)) return
+                    if (!isCourseSubject(next)) return
                     // ระดับของวิชาเดิมใช้กับวิชาใหม่ไม่ได้ จึงตั้งกลับไปที่ระดับแรก
                     setFormData((prev) => ({
                       ...prev,
                       subject: next,
-                      minCefrLevel: SUBJECTS[next].levels[0],
+                      minCefrLevel: courseLevelsOf(next)[0],
                       maxCefrLevel: '',
                     }))
                   }}
                   className="input"
                 >
-                  {SUBJECT_KEYS.map((key) => (
+                  {COURSE_SUBJECT_KEYS.map((key) => (
                     <option key={key} value={key}>
-                      {SUBJECTS[key].name}
+                      {courseSubjectName(key)}
                     </option>
                   ))}
                 </select>
@@ -287,7 +287,7 @@ export default function AdminCoursesPage() {
                   onChange={handleInputChange}
                   className="input"
                 >
-                  {SUBJECTS[formData.subject].levels.map((level) => (
+                  {courseLevelsOf(formData.subject).map((level) => (
                     <option key={level} value={level}>
                       {level}
                     </option>
@@ -307,7 +307,7 @@ export default function AdminCoursesPage() {
                   className="input"
                 >
                   <option value="">ไม่จำกัด</option>
-                  {SUBJECTS[formData.subject].levels.map((level) => (
+                  {courseLevelsOf(formData.subject).map((level) => (
                     <option key={level} value={level}>
                       {level}
                     </option>
