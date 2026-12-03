@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 import { SITE_PROFILE } from '@/lib/site-profile'
 
@@ -113,6 +114,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )

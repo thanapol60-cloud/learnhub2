@@ -9,6 +9,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* ตัวอักษรพื้นฐาน 17px เท่าเว็บต้นแบบ ทุกขนาดที่เป็น rem ขยายตาม */
+    font-size: 106.25%;
   }
 
   body {
@@ -34,7 +36,7 @@
 @layer components {
   /* Layout */
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
 
   .container-narrow {
@@ -48,6 +50,39 @@
 
   .card-hover {
     @apply transition-all duration-200 hover:border-slate-300 hover:shadow-raised;
+  }
+
+  /* แถบพื้นหลังสลับสีของแต่ละส่วนในหน้า */
+  .section {
+    @apply py-16 sm:py-20;
+  }
+
+  .section-alt {
+    @apply bg-alt;
+  }
+
+  .section-head {
+    @apply mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between;
+  }
+
+  .section-kicker {
+    @apply text-sm font-semibold text-brand-700;
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-[2.1rem];
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-sm font-medium text-slate-700;
+  }
+
+  .icon-tile {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700;
   }
 
   /* Typography helpers */
@@ -65,7 +100,7 @@
 
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-lg {
@@ -73,7 +108,7 @@
   }
 
   .btn-sm {
-    @apply px-3.5 py-2 text-xs;
+    @apply px-3.5 py-2 text-[0.8rem];
   }
 
   .btn-primary {
@@ -81,7 +116,7 @@
   }
 
   .btn-secondary {
-    @apply border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50;
+    @apply border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-100;
   }
 
   .btn-ghost {

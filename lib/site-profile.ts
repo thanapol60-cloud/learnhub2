@@ -26,6 +26,14 @@ export const SITE_PROFILE = {
   address: 'อาคารเรียนรู้ ชั้น 5 ถนนการศึกษา กรุงเทพมหานคร',
 }
 
+/** ตัวเลขสรุปผลงานบนหน้าแรก (ข้อมูลตัวอย่างสำหรับงานนำเสนอ) */
+export const SITE_STATS = [
+  { icon: 'mic', value: '212', label: 'ครั้งที่บรรยายและอบรม' },
+  { icon: 'building', value: '64', label: 'หน่วยงานที่เคยเชิญ' },
+  { icon: 'award', value: '6+', label: 'ปีบนเวทีวิทยากร' },
+  { icon: 'people', value: '12,000+', label: 'ผู้เรียนที่ผ่านการวัดระดับ' },
+]
+
 export const hasContact = Boolean(
   SITE_PROFILE.phone || SITE_PROFILE.lineUrl || SITE_PROFILE.email
 )

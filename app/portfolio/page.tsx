@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { prisma } from '@/lib/db'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 import { PortfolioList } from './portfolio-list'
 
@@ -29,6 +30,7 @@ export default async function PortfolioPage() {
           items={items.map((item) => ({ ...item, eventDate: item.eventDate.toISOString() }))}
         />
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )

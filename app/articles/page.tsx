@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { prisma } from '@/lib/db'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 import { EmptyState } from '@/components/ui'
 import { ARTICLE_CATEGORIES, ArticleCategory, formatThaiDate } from '@/lib/portfolio'
@@ -78,6 +79,7 @@ export default async function ArticlesPage() {
           </>
         )}
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )

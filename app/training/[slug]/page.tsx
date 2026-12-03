@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 import { findTrainingProgram, TRAINING_PROGRAMS } from '@/lib/training-programs'
 
@@ -83,6 +84,7 @@ export default function TrainingDetailPage({ params }: { params: { slug: string 
           </div>
         </aside>
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )

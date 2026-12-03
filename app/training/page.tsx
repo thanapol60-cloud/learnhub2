@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 import { TrainingCard } from '@/components/training-card'
 import { TRAINING_PROGRAMS } from '@/lib/training-programs'
@@ -35,17 +35,8 @@ export default function TrainingPage() {
           ไม่เจอหลักสูตรที่ตรงใจ แจ้งโจทย์ของหน่วยงานเพื่อออกแบบหลักสูตรเฉพาะได้
         </p>
 
-        <section className="mt-8 card flex flex-col items-center p-8 text-center">
-          <h2 className="text-xl font-semibold text-slate-900">ให้เราช่วยวางแผนการอบรมให้หน่วยงานของคุณ</h2>
-          <p className="mt-2 max-w-xl text-sm text-slate-600">
-            แจ้งชื่อหน่วยงาน วันที่ หัวข้อ จำนวนผู้เรียน และรูปแบบ Online หรือ In-house ทีมงานจะติดต่อกลับเพื่อคุยรายละเอียด
-          </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn btn-primary">ติดต่อเชิญวิทยากร</Link>
-            <Link href="/courses" className="btn btn-secondary">ดูคอร์สเรียนออนไลน์</Link>
-          </div>
-        </section>
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )

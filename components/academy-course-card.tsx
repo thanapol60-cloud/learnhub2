@@ -1,0 +1,76 @@
+import Link from 'next/link'
+import { SUBJECTS, isSubjectKey } from '@/lib/subjects'
+import { formatTHB } from '@/lib/enrollment-status'
+import { TopicIcon } from './icons'
+
+export interface AcademyCourse {
+  id: string
+  title: string
+  description: string
+  subject: string
+  minCefrLevel: string
+  price: number
+  duration: number
+  isFocused: boolean
+  learners: number
+}
+
+// สีปกตามวิชา ใช้แทนรูปปกเพราะคอร์สในระบบยังไม่มีรูป
+const COVER: Record<string, { from: string; to: string; icon: string }> = {
+  english: { from: '#f5843a', to: '#c2540f', icon: 'teach' },
+  math: { from: '#7c6cf0', to: '#4338ca', icon: 'chart' },
+  science: { from: '#14b8a6', to: '#0f766e', icon: 'research' },
+}
+
+export function subjectName(subject: string) {
+  return isSubjectKey(subject) ? SUBJECTS[subject].name : subject
+}
+
+export function CourseCover({ course, large = false }: { course: AcademyCourse; large?: boolean }) {
+  const c = COVER[course.subject] ?? COVER.english
+  return (
+    <div
+      className={`relative flex overflow-hidden ${large ? 'aspect-[16/10] rounded-2xl p-7' : 'aspect-[16/9] p-4'} flex-col justify-between text-white`}
+      style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})` }}
+    >
+      <TopicIcon
+        name={c.icon}
+        className={`absolute -right-4 -top-4 opacity-20 ${large ? 'h-48 w-48' : 'h-28 w-28'}`}
+      />
+      <span className={`self-start rounded-full bg-white/20 px-2.5 py-0.5 font-semibold backdrop-blur ${large ? 'text-sm' : 'text-[0.7rem]'}`}>
+        {subjectName(course.subject)} · {course.minCefrLevel}
+      </span>
+      <p className={`relative line-clamp-2 font-bold leading-snug ${large ? 'text-3xl' : 'text-base'}`}>{course.title}</p>
+    </div>
+  )
+}
+
+export function AcademyCourseCard({ course }: { course: AcademyCourse }) {
+  return (
+    <Link href={`/courses/${course.id}`} className="card card-hover flex h-full flex-col overflow-hidden">
+      <div className="relative">
+        <CourseCover course={course} />
+        {course.price === 0 && (
+          <span className="absolute right-3 top-3 rounded-md bg-emerald-500 px-2 py-0.5 text-xs font-bold text-white">ฟรี</span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-xs font-medium text-slate-500">{course.isFocused ? 'คอร์สเจาะหัวข้อ' : 'คอร์ส'}</p>
+        <h3 className="mt-1 line-clamp-2 font-semibold leading-snug text-slate-900">{course.title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-slate-500">{course.description}</p>
+        <p className="mt-3 text-xs text-slate-500">
+          เรียนออนไลน์ · {subjectName(course.subject)}
+          {course.duration > 0 && ` · ${course.duration} ชม.`}
+        </p>
+        <div className="mt-auto flex items-center justify-between pt-4">
+          <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+            <TopicIcon name="people" className="h-3.5 w-3.5" />
+            {course.learners.toLocaleString('th-TH')}
+          </span>
+          <span className="font-bold text-brand-700">{course.price > 0 ? formatTHB(course.price) : 'ฟรี'}</span>
+        </div>
+        <span className="btn btn-secondary btn-sm mt-3 w-full">ดูรายละเอียด</span>
+      </div>
+    </Link>
+  )
+}

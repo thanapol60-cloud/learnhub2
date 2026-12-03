@@ -13,15 +13,14 @@ interface SessionUser {
   role: 'user' | 'admin'
 }
 
+// เมนูหลักสั้นแบบเว็บวิทยากร: งานอบรมก่อน แพลตฟอร์มเรียนแยกไว้ท้าย
 const NAV = [
   { href: '/', label: 'หน้าแรก' },
   { href: '/training', label: 'หลักสูตรแนะนำ' },
-  { href: '/courses', label: 'คอร์สออนไลน์' },
-  { href: '/assessment', label: 'แบบประเมิน' },
-  { href: '/writing', label: 'ฝึกเขียน' },
+  { href: '/topics', label: 'หัวข้อบรรยาย' },
   { href: '/portfolio', label: 'ผลงาน' },
   { href: '/articles', label: 'บทความ' },
-  { href: '/contact', label: 'ติดต่อ' },
+  { href: '/academy', label: 'Academy ↗' },
 ]
 
 export function SiteHeader() {
@@ -60,21 +59,21 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/80 backdrop-blur-md">
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3">
-          <BrandMark />
-          <span className="leading-tight">
-            <span className="block text-[15px] font-semibold tracking-tight text-slate-900">
-              LearnHub
+          <BrandMark className="h-11 w-11 rounded-full !bg-brand-600 !text-brand-950" />
+          <span className="whitespace-nowrap leading-tight">
+            <span className="block text-[1.05rem] font-bold tracking-tight text-slate-900">
+              ทีมวิทยากร LearnHub
             </span>
-            <span className="hidden text-[11px] text-slate-500 sm:block">
-              วิทยากรและหลักสูตรอบรม
+            <span className="hidden text-[0.8rem] text-slate-500 sm:block">
+              หลักสูตรอบรมและระบบวัดระดับ
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV.map((item) => {
             const active =
               item.href === '/'
@@ -84,10 +83,10 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-lg px-3 py-2 text-[0.95rem] font-medium transition-colors ${
                   active
-                    ? 'text-brand-900'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-brand-50 text-brand-700'
+                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 {item.label}
@@ -96,32 +95,30 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <ThemeToggle />
-          {!checked ? (
-            <span className="h-9 w-24 animate-pulse rounded-md bg-slate-100" />
-          ) : user ? (
-            <>
-              <Link
-                href={user.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
-                className="text-sm font-medium text-slate-700 transition-colors hover:text-brand-900"
-              >
-                {user.role === 'admin' ? 'ระบบผู้ดูแล' : user.name}
-              </Link>
-              <button onClick={logout} className="btn btn-secondary btn-sm">
-                ออกจากระบบ
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-ghost btn-sm">
+          {checked && (
+            user ? (
+              <>
+                <Link
+                  href={user.role === 'admin' ? '/admin/dashboard' : '/dashboard'}
+                  className="text-sm font-medium text-slate-700 transition-colors hover:text-brand-700"
+                >
+                  {user.role === 'admin' ? 'ระบบผู้ดูแล' : user.name}
+                </Link>
+                <button onClick={logout} className="text-sm text-slate-500 hover:text-slate-900">
+                  ออก
+                </button>
+              </>
+            ) : (
+              <Link href="/login" className="text-sm font-medium text-slate-700 hover:text-brand-700">
                 เข้าสู่ระบบ
               </Link>
-              <Link href="/register" className="btn btn-primary btn-sm">
-                สมัครใช้งาน
-              </Link>
-            </>
+            )
           )}
+          <Link href="/contact" className="btn btn-primary">
+            เชิญวิทยากร
+          </Link>
         </div>
 
         <div className="flex items-center gap-2">

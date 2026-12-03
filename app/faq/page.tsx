@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { ContactBand } from '@/components/contact-band'
 import { PageIntro } from '@/components/breadcrumb'
 
 export const metadata: Metadata = {
@@ -70,6 +71,7 @@ export default function FaqPage() {
           <Link href="/contact" className="btn btn-primary">ติดต่อทีมงาน</Link>
         </div>
       </main>
+      <ContactBand />
       <SiteFooter />
     </div>
   )
