@@ -35,7 +35,16 @@ export default function RootLayout({
       lang="th"
       className={prompt.variable}
       style={{ ['--font-sans' as string]: 'var(--font-prompt)' }}
+      suppressHydrationWarning
     >
+      <head>
+        {/* ตั้งโหมดก่อนแสดงผล ไม่ให้หน้าเว็บกะพริบเป็นสีผิดตอนโหลด */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         {children}
         {/* ผู้ช่วยตอบคำถาม ซ่อนตัวเองในคอนโซลผู้ดูแลและหน้าทำข้อสอบ */}

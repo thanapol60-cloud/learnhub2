@@ -212,3 +212,41 @@ model LoginAttempt {
 
   @@index([email, createdAt])
 }
+
+// ผลงานการอบรมที่แสดงในหน้า /portfolio ผู้ดูแลเพิ่ม/แก้ได้จากคอนโซล
+// category ใช้ค่าจาก lib/portfolio.ts (government / corporate / university / school / general)
+model PortfolioItem {
+  id           String   @id @default(cuid())
+  title        String
+  organization String
+  category     String   @default("general")
+  eventDate    DateTime
+  location     String?
+  attendees    Int?
+  description  String?  @db.Text
+  // พาธรูปใน public/ เช่น /images/site/portfolio-school.webp
+  imageUrl     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category])
+  @@index([eventDate])
+}
+
+// บทความที่ผู้ดูแลเขียนจากคอนโซล แสดงเฉพาะที่ published = true
+// เนื้อหาเป็นข้อความธรรมดา: ย่อหน้าคั่นด้วยบรรทัดว่าง, "## " = หัวข้อ, "- " = รายการ
+model Article {
+  id          String   @id @default(cuid())
+  title       String
+  excerpt     String   @db.Text
+  content     String   @db.LongText
+  category    String   @default("general")
+  // รูปปก: พาธใน public/
+  imageUrl    String?
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, publishedAt])
+}

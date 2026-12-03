@@ -114,7 +114,7 @@ export function CefrDonut({
               cy={SIZE / 2}
               r={(RADIUS + inner) / 2}
               fill="none"
-              stroke="#3a322b"
+              stroke="rgb(var(--slate-200))"
               strokeWidth={THICKNESS}
             />
           )}

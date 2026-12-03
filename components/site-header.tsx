@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { BrandMark } from './brand-mark'
+import { ThemeToggle } from './theme-toggle'
 
 interface SessionUser {
   id: string
@@ -14,12 +15,13 @@ interface SessionUser {
 
 const NAV = [
   { href: '/', label: 'หน้าแรก' },
-  { href: '/#services', label: 'บริการ' },
-  { href: '/courses', label: 'หลักสูตร' },
+  { href: '/training', label: 'หลักสูตรแนะนำ' },
+  { href: '/courses', label: 'คอร์สออนไลน์' },
   { href: '/assessment', label: 'แบบประเมิน' },
   { href: '/writing', label: 'ฝึกเขียน' },
-  { href: '/dashboard', label: 'ความก้าวหน้า' },
-  { href: '/#contact', label: 'ติดต่อ' },
+  { href: '/portfolio', label: 'ผลงาน' },
+  { href: '/articles', label: 'บทความ' },
+  { href: '/contact', label: 'ติดต่อ' },
 ]
 
 export function SiteHeader() {
@@ -72,7 +74,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active =
               item.href === '/'
@@ -94,7 +96,8 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
+          <ThemeToggle />
           {!checked ? (
             <span className="h-9 w-24 animate-pulse rounded-md bg-slate-100" />
           ) : user ? (
@@ -121,20 +124,23 @@ export function SiteHeader() {
           )}
         </div>
 
+        <div className="flex items-center gap-2">
+        <ThemeToggle className="xl:hidden" />
         <button
           onClick={() => setOpen((v) => !v)}
           aria-label="เปิดเมนู"
           aria-expanded={open}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 xl:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white lg:hidden">
+        <div className="border-t border-slate-200 bg-white xl:hidden">
           <nav className="container-page flex flex-col py-3">
             {NAV.map((item) => (
               <Link

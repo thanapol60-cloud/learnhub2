@@ -37,6 +37,36 @@ export function SiteFooter() {
                 ความก้าวหน้าของฉัน
               </Link>
             </li>
+            <li>
+              <Link href="/training" className="hover:text-brand-800">
+                หลักสูตรแนะนำ
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-brand-800">
+                เกี่ยวกับเรา
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className="hover:text-brand-800">
+                คำถามที่พบบ่อย
+              </Link>
+            </li>
+            <li>
+              <Link href="/portfolio" className="hover:text-brand-800">
+                ผลงานการอบรม
+              </Link>
+            </li>
+            <li>
+              <Link href="/articles" className="hover:text-brand-800">
+                บทความ
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-brand-800">
+                ติดต่อเชิญวิทยากร
+              </Link>
+            </li>
           </ul>
         </div>
 

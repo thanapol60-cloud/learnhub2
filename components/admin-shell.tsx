@@ -11,6 +11,8 @@ const ADMIN_NAV = [
   { href: '/admin/students', label: 'นักเรียน' },
   { href: '/admin/videos', label: 'วิดีโอ' },
   { href: '/admin/courses', label: 'คอร์ส' },
+  { href: '/admin/portfolio', label: 'ผลงาน' },
+  { href: '/admin/articles', label: 'บทความ' },
   { href: '/admin/analytics', label: 'สถิติ' },
   { href: '/admin/ai', label: 'ระบบ AI' },
   { href: '/admin/settings', label: 'ตั้งค่า' },
