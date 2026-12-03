@@ -29,8 +29,16 @@ export function subjectName(subject: string) {
   return courseSubjectName(subject)
 }
 
-export function CourseCover({ course, large = false }: { course: AcademyCourse; large?: boolean }) {
+export function CourseCover({ course, large = false, thumb = false }: { course: AcademyCourse; large?: boolean; thumb?: boolean }) {
   const c = COVER[course.subject] ?? COVER.english
+  if (thumb) {
+    // รูปย่อสี่เหลี่ยมจัตุรัสสำหรับตะกร้าและรายการสั่งซื้อ
+    return (
+      <div className="flex aspect-square items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})` }}>
+        <TopicIcon name={c.icon} className="h-10 w-10 opacity-90" />
+      </div>
+    )
+  }
   return (
     <div
       className={`relative flex overflow-hidden ${large ? 'aspect-[16/10] rounded-2xl p-7' : 'aspect-[16/9] p-4'} flex-col justify-between text-white`}

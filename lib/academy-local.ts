@@ -67,5 +67,7 @@ export function useLocalList(key: LocalListKey) {
   )
   const remove = useCallback((id: string) => write(key, read(key).filter((v) => v !== id)), [key])
 
-  return { ids, ready, has: (id: string) => ids.includes(id), toggle, add, remove }
+  const clear = useCallback(() => write(key, []), [key])
+
+  return { ids, ready, has: (id: string) => ids.includes(id), toggle, add, remove, clear }
 }

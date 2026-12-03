@@ -186,21 +186,25 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
 
         {/* กล่องซื้อคอร์สด้านขวา */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card overflow-hidden">
-            <div className="hidden lg:block"><CourseCover course={card} /></div>
-            <div className="space-y-3 p-5">
-              <h2 className="font-bold text-slate-900">เลือกแพ็กเกจ</h2>
-              <div className="rounded-xl border-2 border-brand-600 bg-brand-50/40 p-4" aria-checked="true" role="radio">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-slate-900">คอร์สออนไลน์</p>
-                    <p className="text-xs text-slate-500">เรียนผ่านวิดีโอ · เริ่มได้ทันที</p>
-                  </div>
-                  <p className="text-xl font-bold text-brand-700">{free ? 'ฟรี' : formatTHB(course.price)}</p>
-                </div>
-                <p className="mt-3 text-xs text-slate-600">{course.videos.length} บทเรียน · ดูซ้ำได้ไม่จำกัด</p>
-                <span className="mt-2 inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">เปิดรับสมัคร</span>
+          <div className="hidden overflow-hidden rounded-2xl lg:mb-6 lg:block"><CourseCover course={card} /></div>
+          <h2 className="text-xl font-bold text-slate-900">เลือกแพ็กเกจ</h2>
+          <div className="mt-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+            <div className="flex items-center gap-2">
+              <p className="text-lg font-bold text-slate-900">คอร์สออนไลน์</p>
+              <span className="rounded-full bg-band px-2.5 py-0.5 text-xs font-medium text-slate-700">เรียนออนไลน์</span>
+            </div>
+            <p className="mt-3 text-3xl font-bold text-brand-600">{free ? 'ฟรี' : formatTHB(course.price)}</p>
+            <p className="mt-1 text-sm text-slate-500">เรียนผ่านวิดีโอ เริ่มได้ทันทีหลังชำระเงิน</p>
+            <div className="mt-4 space-y-3 rounded-2xl border border-slate-200 p-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-slate-900">คอร์สออนไลน์</p>
+                <span className="inline-flex items-center gap-1 rounded-full bg-band px-2.5 py-1 text-xs font-medium text-slate-700">
+                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5" /></svg>
+                  ออนไลน์
+                </span>
               </div>
+              <p className="text-sm text-slate-600"><span className="font-semibold text-slate-800">บทเรียน:</span> {course.videos.length} บท · ดูซ้ำได้ไม่จำกัด</p>
+              <p className="text-sm font-semibold text-brand-700">เปิดรับสมัคร · ผู้ลงทะเบียน {card.learners.toLocaleString('th-TH')} คน</p>
               {enrollment ? (
                 <>
                   <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${statusStyle(enrollment.status)}`}>
@@ -221,12 +225,6 @@ export default async function AcademyCourseDetail({ params }: { params: { id: st
                   )}
                 </>
               )}
-              <ul className="space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-600">
-                <li>• เรียนออนไลน์ได้ทุกที่ ทุกเวลา</li>
-                <li>• {course.videos.length} บทเรียนวิดีโอ</li>
-                <li>• ติดตามความก้าวหน้าในแดชบอร์ด</li>
-                {!free && <li>• ชำระผ่าน PromptPay ผู้ดูแลตรวจสอบก่อนเปิดสิทธิ์</li>}
-              </ul>
             </div>
           </div>
         </aside>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Breadcrumb } from '@/components/breadcrumb'
+import { AcademyEmpty } from '@/components/academy-empty'
 import { AcademyCourseCard } from '@/components/academy-course-card'
 import { useLocalList } from '@/lib/academy-local'
 import { useAcademyCourses, useMyEnrollments } from '@/lib/academy-client'
@@ -16,14 +16,10 @@ const TABS = [
 ] as const
 type Tab = (typeof TABS)[number]['key']
 
-function Empty({ title, body, href, cta }: { title: string; body: string; href: string; cta: string }) {
-  return (
-    <div className="card p-12 text-center">
-      <p className="text-lg font-semibold text-slate-900">{title}</p>
-      <p className="mt-1 text-slate-500">{body}</p>
-      <Link href={href} className="btn btn-primary mt-5">{cta}</Link>
-    </div>
-  )
+const ICON_FOR: Record<string, string> = { 'ยังไม่มีคอร์ส': 'book', 'ยังไม่มีสินค้าดิจิทัล': 'cart', 'ยังไม่มีเกียรติบัตร': 'award', 'ยังไม่มีรายการโปรด': 'heart' }
+
+function Empty({ title, href, cta }: { title: string; body?: string; href: string; cta: string }) {
+  return <AcademyEmpty icon={ICON_FOR[title] ?? 'lock'} title={title} href={href} cta={cta} />
 }
 
 export default function LibraryPage() {
@@ -38,8 +34,7 @@ export default function LibraryPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'คลังของฉัน' }]} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">คลังของฉัน</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">คลังของฉัน</h1>
 
       <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto border-b border-slate-200">
         {TABS.map((t) => (

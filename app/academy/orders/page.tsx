@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
-import { Breadcrumb } from '@/components/breadcrumb'
+import { AcademyEmpty } from '@/components/academy-empty'
 import { useMyEnrollments } from '@/lib/academy-client'
 import { formatTHB, statusLabel, statusStyle } from '@/lib/enrollment-status'
 
@@ -21,9 +21,8 @@ function Orders() {
   const placed = useSearchParams().get('placed') === '1'
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'คำสั่งซื้อของฉัน' }]} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">คำสั่งซื้อของฉัน</h1>
+    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">คำสั่งซื้อของฉัน</h1>
 
       {placed && (
         <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-800">
@@ -36,16 +35,9 @@ function Orders() {
         {mine.loading ? (
           <p className="text-slate-500">กำลังโหลด...</p>
         ) : !mine.signedIn ? (
-          <div className="card p-12 text-center">
-            <p className="text-lg font-semibold text-slate-900">เข้าสู่ระบบเพื่อดูคำสั่งซื้อ</p>
-            <Link href="/login" className="btn btn-primary mt-5">เข้าสู่ระบบ</Link>
-          </div>
+          <AcademyEmpty icon="lock" title="เข้าสู่ระบบเพื่อดูคำสั่งซื้อ" href="/login" cta="เข้าสู่ระบบ" />
         ) : mine.items.length === 0 ? (
-          <div className="card p-12 text-center">
-            <p className="text-lg font-semibold text-slate-900">ยังไม่มีคำสั่งซื้อ</p>
-            <p className="mt-1 text-slate-500">คำสั่งซื้อคอร์สจะแสดงที่นี่พร้อมสถานะการชำระเงิน</p>
-            <Link href="/academy/courses" className="btn btn-primary mt-5">เลือกคอร์ส</Link>
-          </div>
+          <AcademyEmpty icon="receipt" title="ยังไม่มีคำสั่งซื้อ" href="/academy/courses" cta="เลือกคอร์ส" />
         ) : (
           <div className="card overflow-x-auto">
             <table className="w-full min-w-[42rem] text-left text-sm">

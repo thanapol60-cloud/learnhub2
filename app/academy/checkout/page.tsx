@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Breadcrumb } from '@/components/breadcrumb'
+import { AcademyEmpty } from '@/components/academy-empty'
 import { CourseCover, subjectName } from '@/components/academy-course-card'
 import { useLocalList } from '@/lib/academy-local'
 import { useAcademyCourses, useMyEnrollments } from '@/lib/academy-client'
@@ -48,22 +48,18 @@ export default function CheckoutPage() {
   const loading = !cart.ready || courses === null || mine.loading
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Breadcrumb items={[{ label: 'Academy', href: '/academy' }, { label: 'ตะกร้าสินค้า', href: '/academy/cart' }, { label: 'ชำระเงิน' }]} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">ชำระเงิน</h1>
+    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">ชำระเงิน</h1>
 
       {loading ? (
         <p className="mt-8 text-slate-500">กำลังโหลด...</p>
       ) : !mine.signedIn ? (
-        <div className="card mt-8 p-12 text-center">
-          <p className="text-lg font-semibold text-slate-900">เข้าสู่ระบบก่อนชำระเงิน</p>
-          <p className="mt-1 text-slate-500">คำสั่งซื้อและสิทธิ์เรียนจะผูกกับบัญชีของคุณ</p>
-          <Link href="/login" className="btn btn-primary mt-5">เข้าสู่ระบบ</Link>
+        <div className="mt-8">
+          <AcademyEmpty icon="lock" title="เข้าสู่ระบบก่อนชำระเงิน" body="คำสั่งซื้อและสิทธิ์เรียนจะผูกกับบัญชีของคุณ" href="/login" cta="เข้าสู่ระบบ" />
         </div>
       ) : items.length === 0 ? (
-        <div className="card mt-8 p-12 text-center">
-          <p className="text-lg font-semibold text-slate-900">ตะกร้าว่างเปล่า</p>
-          <Link href="/academy/courses" className="btn btn-primary mt-5">เลือกคอร์ส</Link>
+        <div className="mt-8">
+          <AcademyEmpty title="ตะกร้าว่างเปล่า" href="/academy/courses" cta="เลือกคอร์ส" />
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">

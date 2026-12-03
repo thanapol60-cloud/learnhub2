@@ -43,21 +43,40 @@ export function FavoriteButton({ courseId, className = '' }: { courseId: string;
   )
 }
 
+/** เพิ่มลงตะกร้าแล้วอยู่หน้าเดิม: ปุ่มเปลี่ยนเป็น "อยู่ในตะกร้า" และมีแจ้งเตือนสั้น ๆ (แบบต้นแบบ) */
 export function AddToCartButton({ courseId, free }: { courseId: string; free: boolean }) {
   const cart = useLocalList('academy-cart')
+  const [toast, setToast] = useState(false)
   if (free) return null
-  if (cart.ready && cart.has(courseId)) {
-    return (
-      <Link href="/academy/cart" className="btn btn-primary w-full">
-        อยู่ในตะกร้าแล้ว · ไปที่ตะกร้า →
-      </Link>
-    )
-  }
+  const inCart = cart.ready && cart.has(courseId)
   return (
-    <button type="button" onClick={() => cart.add(courseId)} className="btn btn-primary w-full">
-      <CartIcon className="h-[1.1rem] w-[1.1rem]" />
-      เพิ่มลงตะกร้า
-    </button>
+    <>
+      {inCart ? (
+        <button type="button" disabled className="btn btn-secondary w-full !cursor-default !opacity-100">
+          <svg viewBox="0 0 24 24" className="h-[1.1rem] w-[1.1rem]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          อยู่ในตะกร้า
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            cart.add(courseId)
+            setToast(true)
+            setTimeout(() => setToast(false), 2500)
+          }}
+          className="btn btn-secondary w-full"
+        >
+          <CartIcon className="h-[1.1rem] w-[1.1rem]" />
+          เพิ่มลงตะกร้า
+        </button>
+      )}
+      {toast && (
+        <div role="status" className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-800 shadow-raised">
+          เพิ่มลงตะกร้าแล้ว
+          <Link href="/academy/cart" className="font-semibold underline">ดูตะกร้า</Link>
+        </div>
+      )}
+    </>
   )
 }
 

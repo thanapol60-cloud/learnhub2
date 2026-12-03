@@ -16,17 +16,17 @@ interface SessionUser {
 
 // เมนูของแพลตฟอร์มเรียน แยกจากเมนูเว็บทีมวิทยากร
 const NAV = [
-  { href: '/academy/courses', label: 'คอร์สเรียน' },
+  { href: '/academy/courses', label: 'Course' },
   { href: '/academy/store', label: 'Digital Shop' },
-  { href: '/academy/schedule', label: 'ตารางเรียน' },
-  { href: '/assessment', label: 'วัดระดับ' },
-  { href: '/', label: 'เกี่ยวกับเรา' },
+  { href: '/academy/schedule', label: 'Schedule' },
+  { href: '/', label: 'About Us' },
 ]
 
 const ACCOUNT_LINKS = [
   { href: '/academy/library', label: 'คลังของฉัน' },
   { href: '/academy/orders', label: 'คำสั่งซื้อของฉัน' },
   { href: '/dashboard', label: 'ความก้าวหน้าการเรียน' },
+  { href: '/assessment', label: 'วัดระดับฟรี' },
   { href: '/writing', label: 'ฝึกเขียนกับ AI' },
 ]
 
@@ -85,21 +85,21 @@ export function AcademyHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto grid h-[4.75rem] max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6">
         <Link href="/academy" className="flex shrink-0 items-center gap-2.5">
-          <BrandMark className="h-10 w-10 rounded-xl !bg-brand-600 !text-brand-950" />
+          <BrandMark className="h-10 w-10 rounded-full !bg-brand-600 !text-brand-950" />
           <span className="whitespace-nowrap text-lg font-bold tracking-tight text-slate-900">
             LearnHub <span className="text-brand-700">Academy</span>
           </span>
         </Link>
 
-        <nav className="ml-2 hidden items-center gap-0.5 lg:flex">
+        <nav className="hidden items-center justify-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors ${
-                isActive(item.href) ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+              className={`whitespace-nowrap rounded-lg px-4 py-2 text-[0.95rem] font-medium transition-colors ${
+                isActive(item.href) ? 'text-brand-700' : 'text-slate-800 hover:text-brand-700'
               }`}
             >
               {item.label}
@@ -107,24 +107,10 @@ export function AcademyHeader() {
           ))}
         </nav>
 
-        <form onSubmit={search} className="ml-auto hidden min-w-0 max-w-xs flex-1 xl:block" role="search">
-          <label className="relative block">
-            <span className="sr-only">ค้นหาคอร์ส</span>
-            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="ค้นหาคอร์ส..."
-              className="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none"
-            />
-          </label>
-        </form>
+        <span className="lg:hidden" />
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
-          <Link href="/academy/courses" aria-label="ค้นหาคอร์ส" className="hidden h-10 w-10 sm:inline-flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 xl:hidden">
+        <div className="flex shrink-0 items-center justify-end gap-1.5">
+          <Link href="/academy/courses" aria-label="ค้นหาคอร์ส" className="hidden h-10 w-10 items-center justify-center rounded-full text-slate-800 hover:bg-slate-100 sm:inline-flex">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
@@ -175,7 +161,7 @@ export function AcademyHeader() {
                 )}
               </div>
             ) : (
-              <Link href="/login" className="btn btn-primary btn-sm ml-1 hidden sm:inline-flex">เข้าสู่ระบบ</Link>
+              <Link href="/login" className="btn btn-primary btn-sm ml-1 hidden whitespace-nowrap sm:inline-flex">เข้าสู่ระบบ</Link>
             ))}
 
           <button
